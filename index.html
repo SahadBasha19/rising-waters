@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rising Waters | Flood Risk Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">RISING WATERS</p>
+      <h1>Flood risk predictor</h1>
+      <p class="intro">A machine-learning demo for exploring weather-based flood risk.</p>
+    </header>
+    <section class="card grid">
+      <form method="post">
+        <h2>Current conditions</h2>
+        <label>Rainfall (mm in 24 hours)<input name="rainfall" type="number" min="0" max="600" step="0.1" required value="{{ values.rainfall }}"></label>
+        <label>Cloud cover (%)<input name="cloud_cover" type="number" min="0" max="100" step="0.1" required value="{{ values.cloud_cover }}"></label>
+        <label>River level (m)<input name="river_level" type="number" min="0" max="15" step="0.1" required value="{{ values.river_level }}"></label>
+        <label>Humidity (%)<input name="humidity" type="number" min="0" max="100" step="0.1" required value="{{ values.humidity }}"></label>
+        <button type="submit">Assess flood risk</button>
+      </form>
+      <aside class="result-panel">
+        <h2>Assessment</h2>
+        {% if error %}<p class="error">{{ error }}</p>
+        {% elif result %}
+          <p class="risk {{ result.risk|lower }}">{{ result.risk }} risk</p>
+          <p class="score">{{ result.probability }}% estimated flood likelihood</p>
+          <p>{% if result.risk == 'High' %}Contact local emergency authorities and follow official evacuation guidance.{% elif result.risk == 'Moderate' %}Monitor official weather bulletins and prepare a local response plan.{% else %}Continue monitoring official forecasts; conditions can change quickly.{% endif %}</p>
+        {% else %}<p>Enter current readings to receive a demonstration risk assessment.</p>{% endif %}
+      </aside>
+    </section>
+    <p class="notice">Educational prototype only — never use this tool as the sole basis for emergency action.</p>
+  </main>
+</body>
+</html>
